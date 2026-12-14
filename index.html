@@ -112,6 +112,24 @@
         .taxonomy img {
             max-width: 100%;
             border:1px solid gray;
+            cursor: zoom-in;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-origin: top left;
+            position: relative;
+        }
+
+        .taxonomy a {
+            display: inline-block;
+            position: relative;
+        }
+
+        .taxonomy a:hover {
+            z-index: 50;
+        }
+
+        .taxonomy a:hover img {
+            transform: scale(2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         div.research-project {
