@@ -3,7 +3,7 @@ Status: working-paper
 Date: 2024-07-03
 Venue: In Preparation
 Authors: **Shahan Ali Memon**, [Jevin D. West](https://jevinwest.org/)
-Topics: science-of-machine-science
+Topics: science-of-science, science-of-machine-science
 Poster: /research/ScAISci/ScAISci.png
 Award: Accepted for presentation at ICSSI (2024)
 ---
