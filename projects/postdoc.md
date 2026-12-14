@@ -5,7 +5,7 @@ Venue: *Proceedings of the National Academy of Sciences* (PNAS, 2025; IF:9.4)
 Authors: [Yueran Duan](https://www.researchgate.net/profile/Yueran-Duan), **Shahan Ali Memon**, [Bedoor AlShebli*](https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html), [Qing Guan](https://www.researchgate.net/profile/Qing-Guan-2), [Petter Holme*](https://petterhol.me/), [Talal Rahwan](https://nyuad.nyu.edu/en/academics/divisions/science/faculty/talal-rahwan.html)
 Topics: science-of-science
 Poster: /research/postdoc/postdoc.jpg
-Award: Accepted for presentation at IC2S2 (2024)
+Award: Presented at IC2S2 (2024)
 Link: Paper | https://www.pnas.org/doi/10.1073/pnas.2402053122 | far fa-file-pdf
 Link: Twitter thread | https://x.com/shahanmemon/status/1881718365053722941?s=46&t=fuRMGa5zdQx15D49hWOrBg | fa-brands fa-twitter
 Link: Covered by Nature News | https://www.nature.com/articles/d41586-025-00142-y | fa fa-newspaper-o

@@ -5,6 +5,7 @@ Venue: Under Review
 Authors: **Shahan Ali Memon**\*, [Anna-Maria Gueorguieva*](https://agueorguieva.github.io/), [Anukriti Kumar](https://anukriti12.github.io/), [Lucy Lu Wang](https://llwang.net/), [Jevin D. West](https://jevinwest.org/), [Nic Weber](https://www.nicweber.info/)
 Topics: ai-governance
 Poster: /research/us-state-ai-k12-guidance/policy_diffusion.png
+Award: Presented at Washington Library Association Presidential Summit (2026)
 Link: Article | https://arxiv.org/abs/2611.06762v1 | far fa-file-pdf
 Link: Slides | https://docs.google.com/presentation/d/1kQv8Rdj4N9QPK-n_TnSOAOmfWpAS0XxWoQzzDxGOC3g/edit?usp=sharing | fas fa-file-powerpoint
 ---

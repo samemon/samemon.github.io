@@ -5,7 +5,7 @@ Venue: *Nature Scientific Reports* (2024; IF:3.80)
 Authors: [Bedoor AlShebli*](https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html), **Shahan Ali Memon**, [James A. Evans](https://sociology.uchicago.edu/directory/james-evans), [Talal Rahwan*](https://nyuad.nyu.edu/en/academics/divisions/science/faculty/talal-rahwan.html)
 Topics: ai-governance, science-of-science
 Poster: /research/USChina/uschina.png
-Award: Accepted for presentation at ICSSI (2023)
+Award: Presented at ICSSI (2023)
 Award: Accepted as a poster at IC2S2 (2023)
 Link: Paper | https://www.nature.com/articles/s41598-024-79863-5 | far fa-file-pdf
 Link: Slides (ICSSI) | https://docs.google.com/presentation/d/1gy1aB_v9h8G-Y4TPBKNBcabTskghzqRJ/edit?usp=sharing&ouid=115025413992809978343&rtpof=true&sd=true | fas fa-file-powerpoint

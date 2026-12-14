@@ -5,9 +5,9 @@ Venue: *Nature Human Behavior* (2025, IF:22.3)
 Authors: **Shahan Ali Memon**, [Kinga Makovi*](https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/kinga-makovi.html), [Bedoor AlShebli*](https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html)
 Topics: science-of-science
 Poster: /research/Retraction/thumbnail2.png
-Award: Accepted for presentation at ICSSI (2023) **Best Paper Award**
-Award: Accepted for presentation at Frontiers of Network Science Workshop (2022 & 2023)
-Award: Accepted for presentation at IC2S2 (2022)
+Award: Presented at ICSSI (2023) **Best Paper Award**
+Award: Presented at Frontiers of Network Science Workshop (2022 & 2023)
+Award: Presented at IC2S2 (2022)
 Link: Paper | https://www.nature.com/articles/s41562-025-02154-0 | far fa-file-pdf
 Link: Twitter thread | https://x.com/shahanmemon/status/1910664179859788272 | fa-brands fa-twitter
 Link: Slides (ICSSI) | https://docs.google.com/presentation/d/1FIQ3tFFr1MW64oPql5ijtKgl8L8PUFmlT0ck7a4eCK8/edit?usp=sharing | fas fa-file-powerpoint

@@ -5,6 +5,7 @@ Venue: In Preparation
 Authors: **Shahan Ali Memon**, [Jevin D. West](https://jevinwest.org/)
 Topics: science-of-science
 Poster: /research/fiction-science-of-science/fiscisci.png
+Award: Presented at ICSSI (2026)
 Link: Slides | https://docs.google.com/presentation/d/1nkoFE6SN3teZW8kAkBftkkXBI4ri5Q4WqcwfitlahrU/edit?usp=sharing | fas fa-file-powerpoint
 Link: LinkedIn post | https://www.linkedin.com/feed/update/urn:li:activity:7486114164588019712/ | fa-brands fa-linkedin
 ---

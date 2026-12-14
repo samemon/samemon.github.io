@@ -5,6 +5,7 @@ Venue: CHI Workshop on Human-centered Evaluation and Auditing of Language Models
 Authors: **Shahan Ali Memon**, [Soham De](https://sohamde.in/), [Riyan Mujtaba](https://riyanmujtaba.github.io/), [Sungha Kang](https://sunghakang.com/), [Bedoor AlShebli](https://bedooralshebli.com/), [Katie Davis](https://katiedavisresearch.com/), [Jaime Snyder](https://ischool.uw.edu/people/faculty/profile/jas1208), [Jevin D. West](https://jevinwest.org/)
 Topics: ai-governance, machine-learning
 Poster: /research/Resume2Photo/thumbnail.png
+Award: Presented at IC2S2 (2026)
 Link: Article | https://arxiv.org/abs/2504.13947 | far fa-file-pdf
 Link: Slides | https://docs.google.com/presentation/d/1uWWQKIszJ5ShtGTkOOfgLvF0K32Tcet4SnNQwQcmJgo/edit?usp=sharing | fas fa-file-powerpoint
 Link: Poster | https://docs.google.com/presentation/d/1VtssdODBxT825haRkKJrvKjS5N_xKZh1hc8MDHb9TgA/edit?usp=sharing | fas fa-file-powerpoint
