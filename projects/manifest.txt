@@ -1,0 +1,37 @@
+# One slug per line (no .md extension); each must have a matching <slug>.md file in this folder.
+# Lines starting with # are ignored. Order here doesn't matter — the page sorts by each project's Date.
+
+resume2photo
+aiscientist
+scaisci
+jobtitles
+retraction
+postdoc
+uschina
+generativesearch
+googletrends
+nrt
+covidcikm
+vaccinationsbp
+hrme
+phonetics
+fifaijsc
+covidvaccinesbmc
+emotionperception
+fifawebsci
+us-state-ai-k12-guidance
+easy-reading-ai-elaborative
+# Hidden/Draft projects: commented out here (not just Draft: yes in the file)
+# because manifest.txt and every .md file are plain public files once pushed —
+# a client-side "Draft" flag only hides them from the rendered page, it does
+# not stop anyone from fetching /projects/<slug>.md or reading this list on
+# GitHub. Uncomment the line (and remove the file from .gitignore) when ready
+# to actually publish.
+# ai-production-certification-gap
+# ai-usage-predatory-publishing
+fiction-science-of-science
+ai-epistemic-diversity
+retractions-easier-philsci
+ai-welfare-bullshit
+# qatar-twitter-qfarc
+ospi-ai-guidance

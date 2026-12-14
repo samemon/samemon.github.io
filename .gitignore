@@ -1,0 +1,16 @@
+cv-drop/
+.DS_Store
+
+# Scratch tooling installed only to test the site locally (jsdom/marked) —
+# not part of the site itself.
+node_modules/
+package.json
+package-lock.json
+
+# Draft/hidden projects: not yet ready to be public, so keep them out of the
+# repo entirely rather than relying on the client-side Draft flag (which only
+# hides them from the rendered page, not from anyone browsing or fetching
+# these files directly on GitHub/GitHub Pages).
+projects/ai-production-certification-gap.md
+projects/ai-usage-predatory-publishing.md
+projects/qatar-twitter-qfarc.md

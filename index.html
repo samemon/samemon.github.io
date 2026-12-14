@@ -140,6 +140,23 @@
         div.research-project video {
             max-width: 100%;
             margin-bottom: 0.5rem;
+            cursor: zoom-in;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-origin: top left;
+            position: relative;
+        }
+
+        div.research-project .col-md-4 {
+            position: relative;
+        }
+
+        div.research-project .col-md-4:hover {
+            z-index: 50;
+        }
+
+        div.research-project .col-md-4:hover video {
+            transform: scale(2.6);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
         div.research-project p {
@@ -169,6 +186,9 @@
             border-top: 1px dashed #bbbbbb;
             margin-bottom: 15px;
             margin-top: 15px;
+        }
+        .research-projects > .research-project:last-child hr.dash {
+            display: none;
         }
 
         .switch {
@@ -246,6 +266,154 @@
 		.bio-fold p {
 			margin-top: 8px;
 		}
+
+		.keywords {
+			font-size: 13.5px;
+			color: #555;
+			margin: 18px 0 20px;
+			padding: 10px 14px;
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			background: #fafafa;
+		}
+		.keywords .kw-label {
+			font-weight: bold;
+			margin-right: 8px;
+			color: #333;
+		}
+		.keywords .kw {
+			display: inline-block;
+			border: 1px solid #ccc;
+			border-radius: 20px;
+			padding: 3px 12px;
+			margin: 3px 4px 3px 0;
+			color: #481f8a;
+			cursor: pointer;
+			background: #fff;
+		}
+		.keywords .kw:hover {
+			color: #DB522F;
+			border-color: #DB522F;
+		}
+		.keywords .kw.active {
+			font-weight: bold;
+			color: #fff;
+			background: #481f8a;
+			border-color: #481f8a;
+		}
+		.research-project.rp-hidden {
+			display: none;
+		}
+		.section-tabs {
+			font-size: 13.5px;
+			color: #555;
+			margin: 0 0 20px;
+			padding: 10px 14px;
+			border: 1px solid #ddd;
+			border-radius: 8px;
+			background: #fafafa;
+		}
+		.section-tabs .sec-tab {
+			display: inline-block;
+			border: 1px solid #ccc;
+			border-radius: 20px;
+			padding: 3px 12px;
+			margin: 3px 4px 3px 0;
+			color: #DB522F;
+			cursor: pointer;
+			background: #fff;
+		}
+		.section-tabs .sec-tab:hover {
+			color: #481f8a;
+			border-color: #481f8a;
+		}
+		.section-tabs .sec-tab.active {
+			font-weight: bold;
+			color: #fff;
+			background: #DB522F;
+			border-color: #DB522F;
+		}
+		.project-section.sec-hidden {
+			display: none;
+		}
+		hr.section-hr {
+			border: none;
+			border-top: 2px solid #481f8a;
+			opacity: 0.25;
+			margin: 30px 0 18px;
+		}
+		.project-section:first-of-type hr.section-hr {
+			margin-top: 6px;
+		}
+		hr.section-hr-under {
+			border: none;
+			border-top: 2px solid #481f8a;
+			opacity: 0.25;
+			margin: 4px 0 20px;
+		}
+		.pub-award {
+			font-size: 14px;
+		}
+		.pub-award strong {
+			color: #c0392b;
+		}
+		.text-muted strong {
+			color: #FF00FF;
+			font-weight: normal;
+		}
+		.pub-links a {
+			margin-right: 10px;
+			white-space: nowrap;
+		}
+		.research-project .pub-desc p {
+			margin-bottom: 0.3rem;
+		}
+
+		.side-widget {
+			margin-top: 25px;
+			font-size: 13.5px;
+		}
+		.side-widget h4 {
+			font-size: 0.95em;
+			border-bottom: 1px solid #ddd;
+			padding-bottom: 4px;
+			margin-bottom: 10px;
+		}
+		.side-widget p {
+			margin-bottom: 6px;
+		}
+
+		.representative-box {
+			border: 1px solid #999;
+			border-radius: 10px;
+			padding: 10px 18px;
+			margin: 15px 0 25px;
+			background: #F7F5FB;
+		}
+		.representative-box h3 {
+			font-size: 0.85em;
+			font-weight: bold;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			color: #555;
+			margin: 4px 0 2px;
+		}
+		.rep-item {
+			padding: 8px 0;
+			border-bottom: 1px dashed #ccc;
+			font-size: 13px;
+		}
+		.rep-item:last-child {
+			border-bottom: none;
+		}
+		.rep-item .rep-title {
+			font-weight: bold;
+		}
+		.rep-item .rep-meta {
+			color: #777;
+			font-size: 12px;
+			margin-top: 2px;
+		}
     </style>
 	
 	<!-- Google Tag Manager -->
@@ -294,7 +462,8 @@
             <li class="list-inline-item"><a href="https://scholar.google.com/citations?user=mZ1mjVsAAAAJ&hl=en&oi=ao"><i class="ai ai-google-scholar"></i> scholar</a></li>
             <li class="list-inline-item"><a href="https://www.linkedin.com/in/shahanmemon/"><i class="fab fa-linkedin"></i> linkedIn</a></li>
             <li class="list-inline-item"><a href="https://github.com/samemon"><i class="fab fa-github"></i> github</a></li>
-            <li class="list-inline-item"><a class="email-anchor"><i class="far fa-envelope"></i> email</a></li>
+            <li class="list-inline-item"><a href="https://x.com/shahanmemon"><i class="fa-brands fa-x-twitter"></i> twitter</a></li>
+            <li class="list-inline-item"><a href="https://bsky.app/profile/shahanmemon.bsky.social"><i class="fa-brands fa-bluesky"></i> bluesky</a></li>
         </ul>
         <div class="clearfix"></div>
         <div class="universities">
@@ -325,6 +494,12 @@
             </div>
             <div class="col-lg-4 col-md-4">
                 <img src="/image/uw_photo_day.jpg" class="portrait" alt="Shahan Ali Memon">
+
+                <div class="side-widget">
+                    <h4>Affiliated Academic Groups</h4>
+                    <p><a href="https://www.cip.uw.edu/">Center for an Informed Public</a></p>
+                    <p><a href="#">NYU Computational Social Science Group</a></p>
+                </div>
             </div>
         </div>
         
@@ -343,748 +518,89 @@
             <!-- left column -->
             <div class="col-lg-8 mb-2">
                 <h2>
-                    Ongoing Research
+                    Research
                 </h2>
 
-                <div class="research-projects">
-
-                    <div class="row research-project" data-sort="2024-09-09">
-                        <div class="col-md-4">
-                            <video loop muted playsinline poster="/research/Resume2Photo/thumbnail.png"></video>
-                        </div>
-    
-                    <div class="col-md-8">
-                        <h6>
-                            From job titles to jawlines: Using context voids to study generative AI systems</i>
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://sohamde.in/">Soham De</a>,
-                            <a href="">Riyan Mujtaba</a>,
-                            <a href="https://sunghakang.com/">Sungha Kang</a>,
-                            <a href="https://bedooralshebli.com/">Bedoor AlShebli</a>,
-                            <a href="https://katiedavisresearch.com/">Katie Davis</a>,
-                            <a href="https://ischool.uw.edu/people/faculty/profile/jas1208">Jaime Snyder</a>,
-                            <a href="https://jevinwest.org/">Jevin D. West</a>
-                            <br />
-                            <span style="font-style:italic;">Accepted to CHI 2025 Workshop on Human-centered Evaluation and Auditing of Language Models (HEAL)</span>&nbsp; 
-                            <br />
-                            <!-- <br />
-                            <a class="info" href="."><i class="far fa-file-pdf" aria-hidden="true"></i> Preprint</a> -->
-                        </p>
-                        
-                        <p>
-                            In this paper, we introduce a speculative design methodology for studying the behavior of 
-                            generative AI systems, framing design as a mode of inquiry. 
-                            We propose bridging seemingly unrelated domains to generate 
-                            intentional context voids, using these tasks as probes to elicit AI model 
-                            behavior. We demonstrate this through a case study: probing the ChatGPT 
-                            system (GPT-4 and DALL-E) to generate headshots from professional 
-                            Curricula Vitae (CVs). In contrast to traditional ways, 
-                            our approach assesses system behavior under conditions of radical 
-                            uncertainty--when forced to invent entire swaths of missing context--
-                            revealing subtle stereotypes and value-laden assumptions. 
-                            We qualitatively analyze how the system interprets identity and 
-                            competence markers from CVs, translating them into visual portraits 
-                            despite the missing context (i.e. physical descriptors). 
-                            We show that within this context void, 
-                            the AI system generates biased representations, 
-                            potentially relying on stereotypical associations or blatant 
-                            hallucinations.
-                        </p>
+                <div class="representative-box">
+                    <h3><i class="fas fa-map-pin"></i> Representative Work</h3>
+                    <div class="rep-item">
+                        <div class="rep-title"><a href="https://www.nature.com/articles/s41562-025-02154-0">Characterizing the effect of retractions on publishing careers</a></div>
+                        <div class="rep-meta"><b>Shahan Ali Memon</b>, Kinga Makovi*, Bedoor AlShebli* — Nature Human Behaviour (2025) · Best Paper Award, ICSSI 2023</div>
+                        <div class="rep-meta">Covered by: <a href="https://retractionwatch.com/2025/05/12/retractions-impact-researchers-career-paths-and-collaborations">Retraction Watch</a>, <a href="https://www.nature.com/articles/d41586-025-02850-x">Nature News</a></div>
                     </div>
-                    
-                    <div class="col-md-12"> 
-                        <hr class="dash">
+                    <div class="rep-item">
+                        <div class="rep-title"><a href="https://www.nature.com/articles/s41598-024-79863-5">China and the U.S. produce more impactful AI research when collaborating together</a></div>
+                        <div class="rep-meta">Bedoor AlShebli*, <b>Shahan Ali Memon</b>, James A. Evans, Talal Rahwan* — Nature Scientific Reports (2024)</div>
+                        <div class="rep-meta">Cited by: <a href="https://op.europa.eu/en/publication-detail/-/publication/4ee8799e-142c-11f0-b1a3-01aa75ed71a1/language-en">European Commission</a>, <a href="https://op.europa.eu/en/publication-detail/-/publication/d0425465-44e6-11f0-b9f2-01aa75ed71a1/language-en">European Commission</a>, <a href="https://www.brookings.edu/articles/interwoven-frontiers-energy-ai-and-us-china-competition/">Brookings</a>, <a href="https://www.brookings.edu/articles/the-global-ai-race-will-us-innovation-lead-or-lag/">Brookings</a>, <a href="https://www.forbes.com/sites/kmehta/2025/03/20/will-doge-cuts-threaten-us-leadership-in-innovation/">Forbes</a></div>
+                    </div>
+                    <div class="rep-item">
+                        <div class="rep-title"><a href="https://www.pnas.org/doi/10.1073/pnas.2402053122">Postdoc publications and citations link to academic retention and faculty success</a></div>
+                        <div class="rep-meta">Yueran Duan, <b>Shahan Ali Memon</b>, Bedoor AlShebli*, Qing Guan, Petter Holme*, Talal Rahwan — PNAS (2025)</div>
+                        <div class="rep-meta">Covered by: <a href="https://www.nature.com/articles/d41586-025-00142-y">Nature News</a>, <a href="https://www.the-scientist.com/postdocs-who-publish-hit-papers-are-more-likely-to-stay-and-succeed-in-academia-72475">The Scientist</a>, <a href="https://www.timeshighereducation.com/news/postdoc-publications-more-important-career-phd-success">Times Higher Education</a>, <a href="https://phys.org/news/2025-01-publishing-postdoc-years-academic-career.html">American Institute of Physics</a>, <a href="https://arstechnica.com/science/2025/06/science-phds-face-a-challenging-and-uncertain-future/">Ars Technica</a>, <a href="https://physics.aps.org/articles/10.1103/Physics.18.34">Physics (APS)</a>, <a href="https://physicsworld.com/a/the-secret-to-academic-success-publish-a-top-paper-as-a-postdoc-study-finds/">Physics World</a>, <a href="https://wonkhe.com/blogs/how-postdocs-get-on/">Wonkhe</a>, <a href="https://www.thetransmitter.org/academia/static-pay-shrinking-prospects-fuel-neuroscience-postdoc-decline/">The Transmitter</a></div>
+                    </div>
+                    <div class="rep-item">
+                        <div class="rep-title"><a href="https://arxiv.org/abs/2611.06762v1">U.S. State Guidance on AI in K-12 Education: A Comparative Content and Citation Analysis</a></div>
+                        <div class="rep-meta"><b>Shahan Ali Memon</b>*, Anna-Maria Gueorguieva*, Anukriti Kumar, Lucy Lu Wang, Jevin D. West, Nic Weber — Under Review</div>
+                    </div>
+                    <div class="rep-item">
+                        <div class="rep-title"><a href="https://philpapers.org/rec/XIAAWI">AI Welfare is Bullshit</a></div>
+                        <div class="rep-meta"><b>Shahan Ali Memon</b>*, Yunze Xiao*, Gordon Dai*, Jen-tse Huang, Maarten Sap, Mona Diab — ICML (2026)</div>
                     </div>
                 </div>
 
-                    <div class="row research-project" data-sort="2024-09-09">
-                        <div class="col-md-4">
-                            <video loop muted playsinline poster="/research/AIScientist/thumbnail.png"></video>
-                        </div>
-
-                    <div class="col-md-8">
-                        <h6>
-							Can LLM-based AI agents automate science communication?
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://www.jameskoppel.com/">James Koppel</a>,
-                            <a href="https://tomhoper.github.io/">Tom Hope</a>,
-                            <a href="https://jevinwest.org/">Jevin D. West</a>
-                            <br />
-                            <span style="font-style:italic;">In Preparation</span>&nbsp; 
-                            <br />
-                            <a class="info" href="https://www.nature.com/articles/d41586-024-02842-3"><i class="fa fa-newspaper-o" aria-hidden="true"></i> Quoted by Nature News</a>
-                            <!-- <br />
-                            <a class="info" href="."><i class="far fa-file-pdf" aria-hidden="true"></i> Preprint</a> -->
-                        </p>
-                        
-                        <p>
-                            "AI Scientist" is a multi-agent AI system built using large language models intended to automate scientific research. The preprint associated with this system has recently attracted significant attention across social and news media, positioning it among 
-                            many similar AI-driven systems under development. In this commentary, we critically examine the AI Scientist, focusing on issues such as bias, plagiarism, and hallucinations in its generated papers and reviews. Additionally, we address the system's 
-                            methodological shortcomings. We further examine key technological challenges with the recent academic efforts in this area, highlighting important social, ethical and epistemological implications of such efforts as well as provide an agenda for future 
-                            research and communication in this area.  
-                        </p>
-                    </div>
-					
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
+                <div class="keywords">
+                    <span class="kw-label">Filter by topic:</span>
+                    <a class="kw active" data-topic="all">All</a>
+                    <a class="kw" data-topic="science-of-science">science of science</a>
+                    <a class="kw" data-topic="ai-governance">AI governance</a>
+                    <a class="kw" data-topic="science-of-machine-science">science of machine(-mediated) science</a>
+                    <a class="kw" data-topic="machine-learning">machine learning</a>
+                    <a class="kw" data-topic="information-integrity">information integrity</a>
                 </div>
 
-
-                    <div class="row research-project" data-sort="2020-05-01">
-                        <div class="col-md-4">
-                            <video loop muted playsinline poster="/research/ScAISci/ScAISci.png"></video>
-                        </div>
-
-                    <div class="col-md-8">
-                        <h6>
-							Science of AI-mediated science
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://jevinwest.org/">Jevin D. West</a>
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at ICSSI (2024)
-                            <br />
-                            <span style="font-style:italic;">In Preparation</span>&nbsp; 
-                            <br />
-                            <a class="info" href=""><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (ICSSI)</a>
-                            <!-- <br />
-                            <a class="info" href="https://www.researchgate.net/publication/371493126_Characterizing_the_effect_of_retractions_on_scientific_careers"><i class="far fa-file-pdf" aria-hidden="true"></i> Preprint</a> -->
-                        </p>
-                        
-                        <p>
-                            The various processes of scientific research are increasingly being influenced by artificial intelligence (AI). Innovative tools are emerging to assist scholars in tasks such as hypothesis generation, literature review, 
-                            data collection, experimentation, and writing. As these AI-driven technologies are integrated into research practices, they are fundamentally transforming the nature of scientific inquiry and the knowledge it produces. This evolving landscape has given rise to a new field of study known as the "Science of AI-mediated Science," which examines the impact of AI on the methodology and outcomes of scientific research.  
-                        </p>
-                    </div>
-					
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
+                <div class="section-tabs">
+                    <span class="kw-label">Show:</span>
+                    <a class="sec-tab active" data-section="all">All</a>
+                    <a class="sec-tab" data-section="ongoing">Ongoing Research</a>
+                    <a class="sec-tab" data-section="publications">Publications</a>
+                    <a class="sec-tab" data-section="unpublished">Unpublished</a>
                 </div>
 
-                <div class="row research-project" data-sort="2020-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/jobtitles/jobtitles.png"></video>
+                <div class="project-section" data-section="ongoing">
+                    <hr class="section-hr">
+                    <h3>
+                        Ongoing Research
+                    </h3>
+                    <hr class="section-hr-under">
+
+                    <div class="research-projects" id="ongoing-projects">
+                        <p class="text-muted"><em>Loading…</em></p>
                     </div>
-
-                <div class="col-md-8">
-                    <h6>
-                        Patterns of Professional Advancements: A Novel Dataset Identifying Promotions
-                    </h6>
-                    <p class="text-muted">
-                        <a href="https://www.linkedin.com/in/shehryar-subhani-49239422b/">Shehryar Ahmed Subhani</a>,
-                        <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>
-                        <a href="https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html">Bedoor AlShebli</a>
-                        <br />
-                        <span style="font-style:italic;">Under Review</span>&nbsp; 
-                    </p>
-                    
-                    <p>
-                        This study introduces a dataset of 572 million professional experiences from 227 million CVs spanning 197 countries and 24 industries. 
-                        It includes 79,000 validated promotions from the U.S. and U.K. and 198,000 unvalidated global cases. 
-                        The dataset provides insights into promotion trends, workforce mobility, and career inequalities, offering valuable support for researchers and policymakers aiming to improve workforce equity. 
-                    </p>
-                </div>
-                
-                <div class="col-md-12"> 
-                    <hr class="dash">
-                </div>
-            </div>
-
-                
-
-            </div>
-
-            <h2>
-                Publications
-            </h2>
-
-            <div class="research-projects">
-
-                <div class="row research-project" data-sort="2020-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/Retraction/thumbnail2.png"></video>
-                        <video loop muted playsinline poster="/research/Retraction/thumbnail.png">
-                        </video>
-                    </div>
-
-                <div class="col-md-8">
-                    <h6>
-                        Characterizing the effect of retractions on publishing careers
-                    </h6>
-                    <p class="text-muted">
-                        <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                        <a href="https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/kinga-makovi.html">Kinga Makovi*</a>,
-                        <a href="https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html">Bedoor AlShebli*</a>
-                        <br />
-                        <span style="font-style:italic;">Nature Human Behavior (2025, IF:22.3)</span>&nbsp; 
-                        <br />
-                        <i class="fas fa-medal"></i> Accepted for presentation at ICSSI (2023) <span style="color: red; font-weight: bold;">**Best Paper Award**</span>
-                        <br />
-                        <i class="fas fa-medal"></i> Accepted for presentation at Frontiers of Network Science Workshop (2022 & 2023)
-                        <br />
-                        <i class="fas fa-medal"></i> Accepted for presentation at IC2S2 (2022)
-                        <br />
-                        <a class="info" href="https://www.nature.com/articles/s41562-025-02154-0"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                        <a class="info" href="https://x.com/shahanmemon/status/1910664179859788272"><i class="fa-brands fa-twitter" aria-hidden="true"></i> Twitter thread</a>
-                        <a class="info" href="https://docs.google.com/presentation/d/1FIQ3tFFr1MW64oPql5ijtKgl8L8PUFmlT0ck7a4eCK8/edit?usp=sharing"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (ICSSI)</a>
-                        <br />
-                        <a class="info" href="https://docs.google.com/presentation/d/1Y8uL0_7ruo-0jXGux8aojlSrYBRauImpdX8Z5Z-OWBk/edit?usp=sharing"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (IC2S2)</a>
-                        <a class="info" href="https://tinyurl.com/ic2s2-science"><i class="fas fa-video" aria-hidden="true"></i> Recording (IC2S2)</a>
-                        <a class="info" href="https://github.com/samemon/retraction_effects_on_academic_careers"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-                    </p>
-                    <!-- <p class="strong">
-                        <i class="fas fa-trophy"></i> Best Paper Award
-                    </p> -->
-                    
-                    <p>
-                        Retracting academic papers is a fundamental tool of quality control when the validity of papers or the integrity of authors is questioned post-publication. While retractions do not eliminate papers from the record, they have far-reaching consequences for retracted authors and their careers, serving as a visible and permanent signal of potential transgressions. 
-                        Previous studies have highlighted the adverse effects of retractions on citation counts and coauthors' citations; however, the broader impacts beyond these have not been fully explored. We address this gap leveraging Retraction Watch, the most extensive data set on retractions and link it to Microsoft Academic Graph, a comprehensive data set of scientific publications and their citation networks, and Altmetric that monitors online attention to scientific output. 
-                        Our investigation focuses on: 1) the likelihood of authors exiting scientific publishing following a retraction, and 2) the evolution of collaboration networks among authors who continue publishing after a retraction. Our empirical analysis reveals that retracted authors, particularly those with less experience, tend to leave scientific publishing in the aftermath of retraction, especially if their retractions attract widespread attention. 
-                        We also uncover that retracted authors who remain active in publishing maintain and establish more collaborations compared to their similar non-retracted counterparts. Nevertheless, retracted authors generally retain less senior and less productive coauthors, but gain more impactful coauthors post-retraction. Taken together, notwithstanding the indispensable role of retractions in upholding the integrity of the academic community, our findings shed light on the disproportionate impact that retractions impose on early-career authors.
-                    </p>
-                </div>
-                
-                <div class="col-md-12"> 
-                    <hr class="dash">
-                </div>
-            </div>
-
-            <div class="row research-project" data-sort="2020-05-01">
-                <div class="col-md-4">
-                    <video loop muted playsinline poster="/research/postdoc/postdoc.png"></video>
-                    </video>
                 </div>
 
-                <div class="col-md-8">
-                    <h6>
-                        Postdoc publications and citations link to academic retention and faculty success
-                    </h6>
-                    <p class="text-muted">
-                        <a href="https://www.researchgate.net/profile/Yueran-Duan">Yueran Duan</a>,
-                        <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                        <a href="https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html">Bedoor AlShebli*</a>,
-                        <a href="https://www.researchgate.net/profile/Qing-Guan-2">Qing Guan</a>,
-                        <a href="https://petterhol.me/">Petter Holme*</a>,
-                        <a href="https://nyuad.nyu.edu/en/academics/divisions/science/faculty/talal-rahwan.html">Talal Rahwan</a>
-                        <br />
-                        <span style="font-style:italic;">Proceedings of the National Academy of Sciences (PNAS, 2025; IF:9.4)</span>&nbsp;
-                        <br />
-                        <i class="fas fa-medal"></i> Accepted for presentation at IC2S2 (2024)
-                        <!-- <br />
-                        <a class="info" href="https://docs.google.com/presentation/d/1gy1aB_v9h8G-Y4TPBKNBcabTskghzqRJ/edit?usp=sharing&ouid=115025413992809978343&rtpof=true&sd=true"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (ICSSI)</a> -->
-                        <br />
-                        <a class="info" href="https://www.pnas.org/doi/10.1073/pnas.2402053122"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                        <a class="info" href="https://x.com/shahanmemon/status/1881718365053722941?s=46&t=fuRMGa5zdQx15D49hWOrBg"><i class="fa-brands fa-twitter" aria-hidden="true"></i> Twitter thread</a>
-                        <a class="info" href="https://www.nature.com/articles/d41586-025-00142-y"><i class="fa fa-newspaper-o" aria-hidden="true"></i> Covered by Nature News</a>
-                        <a class="info" href="https://www.the-scientist.com/postdocs-who-publish-hit-papers-are-more-likely-to-stay-and-succeed-in-academia-72475"><i class="fa fa-newspaper-o" aria-hidden="true"></i> Covered by The Scientist</a>
-                        <a class="info" href="https://www.timeshighereducation.com/news/postdoc-publications-more-important-career-phd-success"><i class="fa fa-newspaper-o" aria-hidden="true"></i> Covered by Times Higher Education</a>
-                        <a class="info" href="https://phys.org/news/2025-01-publishing-postdoc-years-academic-career.html"><i class="fa fa-newspaper-o" aria-hidden="true"></i> Covered by American Institute of Physics</a>
-                        <a class="info" href="https://news.ycombinator.com/item?id=42777193"><i class="fa fa-newspaper-o" aria-hidden="true"></i> Quoted on Hacker News</a>
-                        
-                        <!-- <a class="info" href=""><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Poster (IC2S2)</a> -->
-                    </p>
-                    
-                    <p>
-                        Postdoctoral training is commonly recognized as a challenging and intense period in one's career, where many talented PhD graduates encounter unforeseen circumstances that can impact their academic aspirations. Utilizing a specialized data set encompassing academic publications and career trajectories, we aim to comprehensively map out the varied outcomes of postdoctoral experiences.
-                    </p>
-                </div>
-                
-                <div class="col-md-12"> 
-                    <hr class="dash">
-                </div>
-            </div>
+                <div class="project-section" data-section="publications">
+                    <hr class="section-hr">
+                    <h3>
+                        Publications
+                    </h3>
+                    <hr class="section-hr-under">
 
-                <div class="row research-project" data-sort="2020-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/USChina/brain.jpeg"></video>
-                        <video loop muted playsinline poster="/research/USChina/matching.png"></video>
-                        </video>
+                    <div class="research-projects" id="publications-projects">
+                        <p class="text-muted"><em>Loading…</em></p>
                     </div>
-
-                    <div class="col-md-8">
-                        <h6>
-							China and the U.S. produce more impactful AI research when collaborating together
-                        </h6>
-                        <p class="text-muted">
-                            <a href="https://nyuad.nyu.edu/en/academics/divisions/social-science/faculty/bedoor-alshebli.html">Bedoor AlShebli*</a>,
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://sociology.uchicago.edu/directory/james-evans">James A. Evans</a>,
-                            <a href="https://nyuad.nyu.edu/en/academics/divisions/science/faculty/talal-rahwan.html">Talal Rahwan*</a>
-                            <br />
-                            <span style="font-style:italic;">Nature Scientific Reports (2024; IF:3.80)</span>&nbsp; 
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at ICSSI (2023)
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted as a poster at IC2S2 (2023)
-                            <br />
-                            <a class="info" href="https://www.nature.com/articles/s41598-024-79863-5"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://docs.google.com/presentation/d/1gy1aB_v9h8G-Y4TPBKNBcabTskghzqRJ/edit?usp=sharing&ouid=115025413992809978343&rtpof=true&sd=true"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (ICSSI)</a>
-                            <a class="info" href="https://docs.google.com/presentation/d/1EtmOTI8xRqS07L8NZYr4jC7oAuVkbd4s/edit?usp=sharing&ouid=115025413992809978343&rtpof=true&sd=true"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Poster (IC2S2)</a>
-                            <a class="info" href="https://x.com/shahanmemon/status/1858938854910415229"><i class="fa-brands fa-twitter" aria-hidden="true"></i> Twitter thread</a>
-                            <a class="info" href="https://github.com/samemon/US_China_AI_collaboration"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-                            <br />
-                        </p>
-                        
-                        <p>
-                            Fierce geopolitical tensions between China and the U.S. have led to policies that discourage cross-border collaboration and migration in the field of Artificial Intelligence. Despite this, we analyze a dataset of 363,000 AI scientists and 5,400,000 papers showing that China and the U.S. have been leading the field since 2000 in terms of impact, novelty, productivity, and workforce. Significant bidirectional migration is observed with both countries being primary destinations for one another. Collaborations between the two countries while increasing still represent a small fraction of their total productivity. Yet, we show that the two countries produce more impactful research when collaborating together, suggesting that promoting cross-border collaboration and migration could benefit the field of AI.
-                        </p>
-                    </div>
-					
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-                
-                <div class="row research-project" data-sort="2024-01-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/GenerativeSearch/hallucinating_search_engine.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Search Engines Post-ChatGPT: How Generative Artificial Intelligence Could Make Search Less Reliable
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://jevinwest.org/">Jevin D. West</a>
-                            <br />
-                            <span style="font-style:italic;"> Center for an Informed Public Rapid Research Blog</span>&nbsp; 
-                            <br />
-                            <span style="font-style:italic;">Presented at the Center for an Informed Public Meeting</span>
-                            <br />
-                            <i class="fas fa-medal"></i> Selected as a required reading for IMT 589: "Problematic Information" class at University of Washington.
-                            <br />
-                            <a class="info" href="https://www.cip.uw.edu/2024/02/18/search-engines-chatgpt-generative-artificial-intelligence-less-reliable/"><i class="far fa-comment-alt" aria-hidden="true"></i> Commentary</a>
-                            <a class="info" href="https://arxiv.org/abs/2402.11707"><i class="far fa-file-pdf" aria-hidden="true"></i> Preprint</a>
-                            <a class="info" href="https://tinyurl.com/generative-search-cip"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (CIP Meeting)</a>
-                        </p>
-                        <p>
-                            In this commentary, we discuss the evolving nature of search engines, as they begin to generate, index, and distribute content created by generative artificial intelligence (GenAI). Our discussion highlights challenges in the early stages of GenAI integration, particularly around factual inconsistencies and biases. We discuss how output from GenAI carries an unwarranted sense of credibility while decreasing transparency and sourcing ability. Furthermore, search engines are already answering queries with error-laden, generated content, further blurring the provenance of information and impacting the integrity of the information ecosystem. We argue how all these factors could reduce the reliability of search engines. Finally, we summarize some of the active research directions and open questions.
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
                 </div>
 
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/GoogleTrends/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Lifestyle disease surveillance using population search behavior: feasibility study
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://scholar.google.com/citations?user=LeBn5rAAAAAJ&hl=en">Saquib Razak</a>
-                            <a href="https://ingmarweber.de/">Ingmar Weber</a>
+                <div class="project-section" data-section="unpublished">
+                    <hr class="section-hr">
+                    <h3>
+                        Unpublished
+                    </h3>
+                    <hr class="section-hr-under">
 
-                            <br />
-                            <span style="font-style:italic;"> Journal of Medical Internet Research (2020; IF:7.08)</span>&nbsp; 
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at the Population Association of America (PAA 2021)
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at CMU Qatar Meeting of the Minds (MoM 2017)
-                            <br />
-                            <a class="info" href="https://www.jmir.org/2020/1/e13347/"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://docs.google.com/presentation/d/1kEHrInYfxu3ZXTNyKKP7S1o7JMdbr8nNKHV6pR_BVXE/edit?usp=sharing"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides (PAA)</a>
-                            <a class="info" href="https://docs.google.com/presentation/d/17iU__dHH6PvcjCXBwtrvD2QGOOn8aDznY9UlTQcipLM/edit?usp=sharing"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Poster (MoM)</a>
-                            <a class="info" href="https://github.com/samemon/JMIR_LifestyleDiseaseSurveillance"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-                            <a class="info" href="https://www.youtube.com/watch?v=J29ECR-L_OE"><i class="fas fa-video" aria-hidden="true"></i> Recording (PAA)</a>
-                            <br />
-                            <a class="info" href="https://d1wqtxts1xzle7.cloudfront.net/68543881/download-with-cover-page-v2.pdf?Expires=1667155001&Signature=GuAY6aRWiKeFaHTBojdnZBq86OJixwxasO-7WjFU3Exx9Oj29G3WG5utM35xf6N~QX0tyAaAvj5eQA3Je6-t41A~hyUTmarTVJZ~aQGgXiFwdkTUqXKugF~gK8MxnnA7skzj-pu4-eCBJolz8woFPMVhTqtKFIZ0YkcxaDV5YOVhfVN2GuHjEJBnXTKRJdLrAk1QR3JGo8sPnnNZXRzjhI1GDWtX6oJUI3loac2sb8vtiK1R0phabd0P7qlHt-Ii9XPR8TRw3GpxpoonJ6KmKWLi3dn9XfYul90kCzsBc7sMOsxoXKY1CSMZYJ-uADagzOVBitexqaZd2KRFNuwBPQ__&Key-Pair-Id=APKAJLOHF5GGSLRBV4ZA"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides for Google Trends Denormalization</a>
-                        </p>
-                        <p>
-                            As the process of producing official health statistics for lifestyle diseases is slow, 
-                            researchers have explored using Web search data as a proxy for 
-                            lifestyle disease surveillance. Existing studies, however, 
-                            are prone to at least one of the following issues: 
-                            ad-hoc keyword selection, overfitting, insufficient predictive evaluation, 
-                            lack of generalization, and failure to compare against trivial baselines. 
-                            The aims of this study were to (1) employ a corrective approach improving 
-                            previous methods; (2) study the key limitations in using Google Trends 
-                            for lifestyle disease surveillance; and (3) test the generalizability of our 
-                            methodology to other countries beyond the United States.
-                        </p>
+                    <div class="research-projects" id="unpublished-projects">
+                        <p class="text-muted"><em>Loading…</em></p>
                     </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
                 </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/NRT/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Neural regression trees
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon*</a>,
-                            <a href="https://www.linkedin.com/in/waynezhaowenbo/">Wenbo Zhao*</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/bhiksha/">Bhiksha Raj</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/rsingh/index.html">Rita Singh</a>
-
-                            <br />
-                            <span style="font-style:italic;"> International Joint Conference on Neural Networks (IJCNN 2019)</span>&nbsp; 
-                            <br />
-                            <a class="info" href="https://arxiv.org/pdf/1810.00974.pdf"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://www.linkedin.com/posts/activity-6556898476922335234-J50N"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a> 
-                        </p>
-                        <p>
-                            Regression-via-Classification (RvC) is the process of converting a regression 
-                            problem to a classification one. Current approaches for RvC use ad-hoc 
-                            discretization strategies and are suboptimal. 
-                            We propose a neural regression tree model for RvC. 
-                            In this model, we employ a joint optimization framework where we 
-                            learn optimal discretization thresholds while simultaneously optimizing 
-                            the features for each node in the tree. 
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/COVIDCIKM/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Characterizing COVID-19 misinformation communities using a novel Twitter dataset
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="http://www.casos.cs.cmu.edu/bios/carley/carley.html">Kathleen M. Carley</a>
-
-                            <br />
-                            <span style="font-style:italic;"> International Workshop on Mining Actionable Insights from Social Networks (MAISoN) (in conj. with CIKM 2020)</span>&nbsp; 
-                            <br />
-                            <i class="fas fa-medal"></i> Funded by Center for Machine Learning and Health (CMLH)
-                            <br />
-                            <a class="info" href="https://arxiv.org/pdf/2008.00791.pdf"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://tinyurl.com/cmu-miscov19-slides"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a>
-                            <a class="info" href="https://zenodo.org/record/4024154#.Y17kiexBwUE"><i class="fas fa-database" aria-hidden="true"></i> Data</a>
-                            <a class="info" href="https://www.researchgate.net/publication/343376943_COVID-19_Misinformation_Annotation_Codebook_Twitter"><i class="fa fa-book" aria-hidden="true"></i> Codebook</a>
-                            <a class="info" href="https://www.youtube.com/watch?v=Qom0oXA9kEY"><i class="fas fa-video" aria-hidden="true"></i> Recording</a>
-                        </p>
-                        <p>
-                            From conspiracy theories to fake cures and fake treatments, 
-                            COVID-19 has become a hot-bed for the spread of misinformation online. 
-                            It is more important than ever to identify methods to debunk and correct false information online. 
-                            In this paper, we present a methodology and analyses to characterize the two competing COVID-19 
-                            misinformation communities online: (i) misinformed users or users who are actively posting 
-                            misinformation, and (ii) informed users or users who are actively spreading true information, 
-                            or calling out misinformation. The goals of this study are two-fold: (i) collecting a diverse 
-                            set of annotated COVID-19 Twitter dataset that can be used by the research community to conduct 
-                            meaningful analysis; and (ii) characterizing the two target communities in terms of their network 
-                            structure, linguistic patterns, and their membership in other communities.
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/VaccinationSBP/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Characterizing sociolinguistic variation in the competing vaccination communities
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://scholar.google.com/citations?user=LeBn5rAAAAAJ&hl=en">Aman Tyagi</a>,
-                            <a href="https://www.cs.cmu.edu/~dmortens/">David R. Mortensen</a>,
-                            <a href="http://www.casos.cs.cmu.edu/bios/carley/carley.html">Kathleen M. Carley</a>
-
-                            <br />
-                            <span style="font-style:italic;"> International Conference on Social Computing, Behavioral-Cultural Modeling & Prediction and Behavior Representation in Modeling and Simulation (SBP-BRiMS 2020)</span>&nbsp; 
-                            <br />
-                            <i class="fas fa-medal"></i> Funded by Center for Machine Learning and Health (CMLH)
-                            <br />
-                            <a class="info" href="https://arxiv.org/abs/2006.04334"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://docs.google.com/presentation/d/1aCU0Os5nx96_mvWKIciEKkdMwbwfbjykXT94IZnQ60M/edit?usp=sharing"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a>
-                        </p>
-                        <p>
-                            Public health practitioners and policy makers grapple with the challenge of devising effective message-based interventions for debunking public 
-                            health misinformation in cyber communities. Framing and personalization of the message is one of the key features for devising a persuasive messaging strategy. 
-                            For an effective health communication, it is imperative to focus on preference based framing where the preferences of the target sub-community are taken into 
-                            consideration. To achieve that, it is important to understand and hence characterize the target sub-communities in terms of their social interactions. In the context 
-                            of health-related misinformation, vaccination remains to be the most prevalent topic of discord. 
-                            Hence, in this paper, we conduct a sociolinguistic analysis of the two competing vaccination communities on Twitter: 
-                            pro-vaxxers or individuals who believe in the effectiveness of vaccinations, and anti-vaxxers or individuals who are opposed to vaccinations
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/HRME/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Hierarchical routing mixture of experts
-                        </h6>
-                        <p class="text-muted">
-                            <a href="https://www.linkedin.com/in/waynezhaowenbo/">Wenbo Zhao</a>,
-                            <a href="https://www.linkedin.com/in/yang-gao-8702a981">Yang Gao</a>,
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/bhiksha/">Bhiksha Raj</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/rsingh/index.html">Rita Singh</a>
-
-                            <br />
-                            <span style="font-style:italic;">25th International Conference on Pattern Recognition (ICPR 2020)</span>&nbsp; 
-                            <br />
-                            <a class="info" href="https://arxiv.org/pdf/1903.07756.pdf"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://ailb-web.ing.unimore.it/icpr/media/slides/11832.pdf"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a> 
-                        </p>
-                        <p>
-                            In regression tasks, the data distribution is often too complex to be fitted by a 
-                            single model. In contrast, partition-based models are developed where data is 
-                            divided and fitted by local models. 
-                            These models partition the input space and do not leverage the input-output 
-                            dependency of multimodal-distributed data, and strong local models are needed 
-                            to make good predictions. Addressing these problems, we propose a binary 
-                            tree-structured hierarchical routing mixture of experts (HRME) model that 
-                            has classifiers as non-leaf node experts and simple regression models as 
-                            leaf node experts.
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/phonetics/thumbnail2.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            The phonetic bases of vocal expressed emotion: natural versus acted
-                        </h6>
-                        <p class="text-muted">
-                            <a href="https://www.linkedin.com/in/hiradhamyal">Hira Dhamyal</a>,
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/bhiksha/">Bhiksha Raj</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/rsingh/index.html">Rita Singh</a>
-                            
-
-                            <br />
-                            <span style="font-style:italic;"> Annual Conference of the International Speech Communication Association (INTERSPEECH 2020)</span>&nbsp; 
-                            <br />
-                            <a class="info" href="https://arxiv.org/pdf/1911.05733.pdf"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                        </p>
-                        <p>
-                            Can vocal emotions be emulated? This question has been a recurrent concern 
-                            of the speech community, and has also been vigorously investigated. 
-                            It has been fueled further by its link to the issue of validity of acted 
-                            emotion databases. Much of the speech and vocal emotion research has relied on 
-                            acted emotion databases as valid proxies for studying natural emotions. 
-                            To create models that generalize to natural settings, it is crucial to work 
-                            with valid prototypes -- ones that can be assumed to reliably represent natural 
-                            emotions. More concretely, it is important to study emulated emotions against 
-                            natural emotions in terms of their physiological, and psychological concomitants. 
-                            In this paper, we present an on-scale systematic study of the differences between 
-                            natural and acted vocal emotions. 
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/FIFAIJSC/thumbnail.webp">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Perceptions of FIFA men’s world cup 2022 host nation Qatar in the Twittersphere
-                        </h6>
-                        <p class="text-muted">
-                            <a href="https://www.qatar.northwestern.edu/directory/profiles/dun-susan.html">Susan Dun</a>,
-                            <a href="https://qa.linkedin.com/in/hatimrachdi">Hatim Rachdi</a>
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://sites.google.com/site/yelenamejova/">Yelena Mejova</a>,
-                            <a href="https://ingmarweber.de/">Ingmar Weber</a>
-                            <br />
-                            <span style="font-style:italic;">International Journal of Sport Communication (2022; IF:1.59; Q-Index:Q2)</span>&nbsp; 
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at the 105th NCA 105th Annual Convention (2019)
-                            <br />
-                            <a class="info" href="https://secureservercdn.net/198.71.233.46/131.c30.myftpupload.com/wp-content/uploads/2022/05/Perceptions-of-FIFA-Mens-World-Cup-2022-Host-Nation-Qatar-in-the-Twittersphere-.pdf"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                        </p>
-                        <p>
-                            We assessed the discussion around FIFA World Cup 2022 in the Twittersphere to shed some light on whether Qatar’s nation-branding and soft 
-                            power attempts are reflected in public perceptions.
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/COVIDVaccinesBMC/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            COVID-19 vaccine perceptions in the initial phases of US vaccine roll-out: an observational study on Reddit
-                        </h6>
-                        <p class="text-muted">
-                            Navin Kumar, Isabel Corpus, Meher Hans, Nikhil Harle, Nan Yang, 
-                            Curtis McDonald, Shinpei Nakamura Sakai, Kamila A Janmohamed, Weiming Tang, 
-                            Jason L Schwartz, S Mo Jones-Jang, Koustuv Saha, 
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            Chris Bauch,
-                            <a href="http://www.munmund.net/">Munmun De Chaudhury</a>,
-                            Orestis Papakyriakopoulos, 
-                            Joseph D Tucker, Abhay Goyal, 
-                            <a href="https://scholar.google.com/citations?user=BHfOiqAAAAAJ&hl=en">Aman Tyagi</a>, 
-                            Kaveh Khoshnood, 
-                            <a href="https://medicine.yale.edu/yigh/profile/saad_omer/">Saad Omer</a>
-                            <br />
-                            <span style="font-style:italic;">BMC Public Health (2022; IF:3.98)</span>&nbsp; 
-                            <br />
-                            <a class="info" href="https://link.springer.com/article/10.1186/s12889-022-12824-7"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                        </p>
-                        <p>
-                            The purpose of this analysis was to detail the behavior of top Reddit users, 
-                            posts’ relationship with events early in the vaccine timeline, 
-                            and the relationship between subreddits that shared COVID-19 vaccine posts. 
-                            Research questions are as follows: 
-                            What is the behavior of top Reddit users in regards to COVID-19 vaccines (RQ1)?  
-                            What are Reddit posts’ relationship with events early in the vaccine timeline (RQ2)? 
-                            What is the relationship between subreddits that shared COVID-19 vaccine posts (RQ3)?
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/emotionperception/thumbnail2.png">
-                        </video>
-                        <video loop muted playsinline poster="/research/emotionperception/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Detecting gender differences in perception of emotion in crowdsourced data
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://www.linkedin.com/in/hiradhamyal">Hira Dhamyal</a>,
-                            <a href="https://ieeexplore.ieee.org/author/37088353998">Oren Wright</a>,
-                            <a href="https://www.linkedin.com/in/daniel-justice-620b7841">Daniel Justice</a>,
-                            <a href="https://jay.palat.net/">Vijaykumar Palat</a>,
-                            <a href="https://www.linkedin.com/in/wboler">William Boler</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/bhiksha/">Bhiksha Raj</a>,
-                            <a href="http://mlsp.cs.cmu.edu/people/rsingh/index.html">Rita Singh</a>
-                            
-
-                            <br />
-                            <span style="font-style:italic;"> arXiv</span>&nbsp; 
-                            <br />
-                            <a class="info" href="https://arxiv.org/pdf/1910.11386.pdf"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://resources.sei.cmu.edu/asset_files/Presentation/2019_017_001_635409.pdf"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Slides</a>
-                            <a class="info" href="https://www.youtube.com/watch?v=krCBxorNm7Y"><i class="fas fa-video" aria-hidden="true"></i> Recording</a>
-                        </p>
-                        <p>
-                            Do men and women perceive emotions differently? Popular convictions place women as more emotionally perceptive than
-                            men. Empirical findings, however, remain inconclusive. Most
-                            prior studies focus on visual modalities. In addition, almost all
-                            of the studies are limited to experiments within controlled environments. Generalizability and scalability of these studies has
-                            not been sufficiently established. In this paper, we study the
-                            differences in perception of emotion between genders from
-                            speech data in the wild, annotated through crowdsourcing.
-                            While we limit ourselves to a single modality (i.e. speech),
-                            our framework is applicable to studies of emotion perception
-                            from all such loosely annotated data in general. Our paper
-                            addresses multiple serious challenges related to making statistically viable conclusions from crowdsourced data. Overall,
-                            the contributions of this paper are two fold: a reliable novel 
-                            framework for perceptual studies from crowdsourced data; and the demonstration of statistically 
-                            significant differences in speech-based emotion perception between genders.
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-                <div class="row research-project" data-sort="2018-05-01">
-                    <div class="col-md-4">
-                        <video loop muted playsinline poster="/research/FIFAWebSci/thumbnail.png">
-                        </video>
-                    </div>
-                    <div class="col-md-8">
-                        <h6>
-                            Public perception of a country: exploring tweets about Qatar
-                        </h6>
-                        <p class="text-muted">
-                            <a href="." style="color:#FF00FF;">Shahan Ali Memon</a>,
-                            <a href="https://www.linkedin.com/in/rohithkp">Rohith Krishnan Pillai</a>,
-                            <a href="https://www.qatar.northwestern.edu/directory/profiles/dun-susan.html">Susan Dun</a>,
-                            <a href="https://sites.google.com/site/yelenamejova/">Yelena Mejova</a>,
-                            <a href="https://ingmarweber.de/">Ingmar Weber</a>
-                            <br />
-                            <span style="font-style:italic;">International ACM Conference on Web Science (WebSci 2017)</span>&nbsp; 
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at 2016 Qatar Foundation Annual Research Conference (QFARC)
-                            <br />
-                            <i class="fas fa-medal"></i> Accepted for presentation at CMU Qatar Meeting of the Minds (MoM 2017)
-                            <br />
-                            <a class="info" href="https://dl.acm.org/doi/pdf/10.1145/3091478.3098872?casa_token=dDH1Q9JTSwUAAAAA:02isGaUJWsp53NglysB1kPoOWRP94biDXnjmyllEjJYVkkbdLkcMPsug50oSIpRh2GXNdrRDoDif"><i class="far fa-file-pdf" aria-hidden="true"></i> Paper</a>
-                            <a class="info" href="https://docs.google.com/presentation/d/1tMOYjPqAju_Ihnl6UJvv4UfG50dx8fZkN6oF9vO-6m8/edit?usp=sharing"><i class="fas fa-file-powerpoint" aria-hidden="true"></i> Poster</a>
-                            <a class="info" href="https://www.qscience.com/content/papers/10.5339/qfarc.2016.SSHASP2613"><i class="fas fa-newspaper" aria-hidden="true"></i> Abstract</a>
-                        </p>
-                        <p>
-                            Is it possible to "hack" an image of an international entity by driving
-                            international and domestic media? Here, we present an image/brand
-                            monitoring tool for a country, Qatar, which presents an overview
-                            of the contexts and references to media in which it is mentioned
-                            on social media. Tracking dozens of languages, this tool allows a
-                            global understanding of the perceptions and concerns Twitter users
-                            associate with Qatar, and which mainstream media may be driving
-                            these sentiments.
-                        </p>
-                    </div>
-					<div class="col-md-12"> 
-						<hr class="dash">
-					</div>
-                </div>
-
-
-            </div>
         </div>
             <!-- /left column -->
             <!-- right column -->
@@ -1092,7 +608,16 @@
 				
                 <h2>News</h2>
                 <ul class="news" style="font-size: 13px">
-                    <li>[May 20 2025] I passed my PhD general exam!! I am now a PhD Candidate! Say Whaaa..</li> 
+                    <li>[Dec 3 2026] I gave an invited talk on <i>"AI Guidance for Education"</i> at the Washington Library Association Presidential Summit.</li>
+                    <li>[Sep 21 2026] I was an invited panelist on <i>"Where should AI stop in science? Drawing the line between assistance and authorship in research"</i> for The Open Question Series, ResearcherPlus.</li>
+                    <li>[Sep 2026] I was selected as one of the Husky 100 at the University of Washington, recognizing leadership, research, and impact among 60k+ students across three UW campuses.</li>
+                    <li>[Jul 29 2026] I was interviewed by Sage Research Methods on <i>"Using AI for Research."</i></li>
+                    <li>[Jun 18 2026] I gave an invited talk on <i>"How is AI changing science?"</i> at the Odegaard Writing & Research Center, University of Washington.</li>
+                    <li>[May 18 2026] I presented our work on "China and the U.S. produce more impactful AI research when collaborating together" at the Atlanta Academy on Science and Innovation Policy, Georgia Institute of Technology.</li>
+                    <li>[Aug 15 2025] I hosted an Indo-Pacific Journalists Visit for the World Affairs Council at the University of Washington.</li>
+                    <li>[Jul 15 2025] I presented a poster on "Can LLM agents provide expert feedback on research papers?" at Microsoft Research.</li>
+                    <li>[Jun-Sep 2025] I was a Research Intern at Microsoft Research (AI4Science Group), hosted by Silviu Cucerzan.</li>
+                    <li>[May 20 2025] I passed my PhD general exam!! I am now a PhD Candidate! Say Whaaa..</li>
                     <li>[Apr 22 2025] I was invited as a guest panelist for a webinar organized by UW Impact and UW CIP on <a href="https://youtu.be/mFJrU878Kp4?si=8imWEdPXQUBJxHpY&t=1190"><i>"Preparing informed citizens in an AI-powered world."</i></a>
                     <li>[Apr 11 2025] Our paper on <a href="https://www.nature.com/articles/s41562-025-02154-0"><i>Characterizing the effect of retractions on publishing careers</i></a> got published in Nature Human Behaviour.
                     <li>[Jan 21 2025] Our paper on <a href="https://www.pnas.org/doi/10.1073/pnas.2402053122"><i>studying journeys of postdoctoral scholars</i></a> got published in PNAS.
@@ -1137,7 +662,11 @@
                 
                 <h2>Teaching</h2>
                 <ul class="news" style="font-size: 13px">
-                    <li>2024 Autumn, Teaching Assistant, Core Methods In Data Science with Professor <a href="https://scholar.google.com/citations?user=lXOM0TAAAAAJ&hl=en">Maxwell Weil</a></li>
+                    <li>2026 Spring &amp; Autumn, Teaching Assistant, Research Methods, University of Washington</li>
+                    <li>2025 Autumn, Lead Instructor &amp; Course Designer, Advanced Methods in Data Science, University of Washington</li>
+                    <li>2025 Spring, Teaching Assistant, Core Methods In Data Science with Professor <a href="https://scholar.google.com/citations?user=lXOM0TAAAAAJ&hl=en">Maxwell Weil</a></li>
+                    <li>2024 Winter, Guest Lecturer, "Calling Malarkey: Evidence and Reason, From the Enlightenment to Fake News", Francis Marion University, Florence</li>
+                    <li>2024 Autumn, Guest Lecturer, "Scientific Research in the Age of AI", Watershed School, Boulder</li>
                     <li>2024 Autumn, Teaching Assistant and Guest Lecturer, Calling Bullshit: Data Reasoning In A Digital World with Professor <a href="https://jevinwest.org/">Jevin D. West</a> and Professor <a href="https://ctbergstrom.com/">Carl Bergstrom</a></li>
                     <li>2024 Spring, Teaching Assistant, Information Management Capstone with Professor <a href="https://ischool.uw.edu/people/faculty/profile/rsturman">Richard Sturman</a></li>
                     <li>2024 Winter, Teaching Assistant, Information Management Capstone with Professor <a href="https://ischool.uw.edu/people/faculty/profile/rsturman">Richard Sturman</a></li>
@@ -1153,11 +682,19 @@
 
                 <h2>Awards</h2>
                 <ul class="news" style="font-size: 13px">
+                    <li>2026 Husky 100 (selected as 1 of 100 students from 60k+ across three UW campuses for leadership, research, and impact), University of Washington</li>
+                    <li>2026 $10k GCP Credits, Google Gemini Academic Program</li>
+                    <li>2026 $2k Travel Grant, Atlanta Academy on Science and Innovation Policy</li>
+                    <li>2026 Research Internship Offer (declined), Bell Labs, Nokia, UK</li>
+                    <li>2026 Research Internship Offer (declined), Max Planck Institute for Demographic Research (MPIDR), Germany</li>
+                    <li>2026 Admitted Participant (declined), Lake Como Summer School in Computational Social Science</li>
+                    <li>2025 $25k Early-Career Fellowship Grant, US Research Software Sustainability Institute (URSSI)</li>
                     <li>2024 CIP Innovation Fund $5k</li>
                     <li>2024 eScience Azure Credits $8k</li>
                     <li>2023 iSchool Student of the Month Award</li>
                     <li>2023 CIP Graduate Fellowship</li>
                     <li>2023 Best Paper Award at ICSSI</li>
+                    <li>2023 Student Scholarship, IC2S2</li>
                     <li>2023 ICSSI Travel Grant</li>
                     <li>2020 SBP-BRiMS Graduate Student Scholarship</li>
                     <li>2019 <a href="https://www.cs.cmu.edu/cmlh/digital-health-archive/cmlh-digital-health-fellows-2019">Center of Machine Learning for Health Fellowship Winner</a></li>
@@ -1166,6 +703,7 @@
 					<li>2017 College Honors for Undergraduate Research Thesis</li>
 					<li>2017 Outstanding Service to the Computer Science Community</li>
 					<li>2017 Audience Choice Award at NYUAD Hackathon for Social Good</li>
+					<li>2017 Education Above All Humanitarian Technology Award at CarnegieApps Hackathon, Carnegie Mellon University</li>
 					<li>2017 Senior Student Leadership Awards</li>
                     <li>2015 IMPAQT Cultural Ambassador</li>
                     <li>2013 <a href="https://www.nu.edu.pk/Campus/Karachi/DeanLists">Dean's List</a> at National University of Computer & Emerging Sciences</li>
@@ -1179,7 +717,22 @@
                 <h2>Service</h2>
 				
                 <p style="font-size: 13px">
-                    <b>Member:</b> AI Ethics Advisory Board, Washington Office of Superintendent of Public Instruction (OSPI), 2023-2024<br />
+                    <b>Reviewer:</b> Nature<br />
+                    <b>Reviewer:</b> Science Advances<br />
+                    <b>Reviewer:</b> PNAS Nexus<br />
+                    <b>Invited Handling Editor:</b> PNAS Nexus — declined due to non-matching editorial expertise<br />
+                    <b>Reviewer:</b> ACM Conference on Fairness, Accountability, and Transparency (FAccT), 2027<br />
+                    <b>Program Committee Member:</b> AAAI/ACM Conference on AI, Ethics, and Society (AIES), 2026<br />
+                    <b>Reviewer:</b> Conference on Computer-Supported Cooperative Work & Social Computing (CSCW), 2026<br />
+                    <b>Reviewer:</b> NeurIPS AI4MetaScience Workshop, 2026<br />
+                    <b>Session Chair:</b> International Conference on Science of Science and Innovation (ICSSI), 2026<br />
+                    <b>Program Committee Member:</b> IC2S2, 2024-2026<br />
+                    <b>Reviewer:</b> ICLR Bi-Align Workshop, 2025<br />
+                    <b>Reviewer:</b> CHI HEAL Workshop, 2025<br />
+                    <b>Program Committee Member:</b> ICSSI, 2024<br />
+                    <b>Member:</b> AI Ethics Advisory Board, Washington Office of Superintendent of Public Instruction (OSPI), 2023-2025<br />
+                    <b>Program Leader:</b> UW iSchool PhD Application Feedback Program, 2023-2024<br />
+                    <b>Student Representative:</b> UW iSchool PhD Program Committee, 2024<br />
                     <b>Journal Reviewer:</b> eLife, 2023<br />
                     <b>Journal Reviewer:</b> SAGE Communication & Sport, 2023<br />
                     <b>Journal Reviewer:</b> Elsevier's Information Processing and Management Journal, 2021<br />
@@ -1188,14 +741,23 @@
                     <b>Moderator:</b> SBP-BRiMS, 2020 <br />
                     <b>Peer Health Advocate:</b> Mental Health Advocate, Student Health Services, Carnegie Mellon University, 2016-2017 <br />
                     <b>Co-founder/Co-designer:</b> CMU Qatar Mindfulness Room, 2016-2017 <br />
-                    <b>Board Member:</b> Academic Review Board and University Disciplinary Committee (ARB-UDC), Carnegie Mellon University, 2015-2017
-                    
+                    <b>Board Member:</b> Academic Review Board and University Disciplinary Committee (ARB-UDC), Carnegie Mellon University, 2015-2017<br />
+                    <b>President:</b> Office of International Education Advisory Board, Carnegie Mellon University, 2014-2017<br />
+                    <b>Community Development Advisor:</b> HBKU, Qatar, 2015-2017
+
 				</p>
 				
 	
 				<br/>
                 <h2>Press</h2>
                 <ul class="news" style="font-size: 13px">
+                    <li>Ars Technica: <a href="https://arstechnica.com/science/2025/06/science-phds-face-a-challenging-and-uncertain-future/">Science PhDs face a challenging and uncertain future</a></li>
+                    <li>Retraction Watch: <a href="https://retractionwatch.com/2025/05/12/retractions-impact-researchers-career-paths-and-collaborations">How do retractions impact researchers' career paths and collaborations?</a></li>
+                    <li>Nature News: <a href="https://www.nature.com/articles/d41586-025-02850-x">coverage of our paper on retractions and publishing careers</a></li>
+                    <li>Physics (American Physical Society): <a href="https://physics.aps.org/articles/10.1103/Physics.18.34">Postdoc Publications Linked to Subsequent Academic Success</a></li>
+                    <li>Physics World: <a href="https://physicsworld.com/a/the-secret-to-academic-success-publish-a-top-paper-as-a-postdoc-study-finds/">The secret to academic success? Publish a top paper as a postdoc, study finds</a></li>
+                    <li>Wonkhe: <a href="https://wonkhe.com/blogs/how-postdocs-get-on/">How postdocs get on</a></li>
+                    <li>The Transmitter: <a href="https://www.thetransmitter.org/academia/static-pay-shrinking-prospects-fuel-neuroscience-postdoc-decline/">Static pay, shrinking prospects fuel neuroscience postdoc decline</a></li>
                     <li>Nature News: <a href="https://www.nature.com/articles/d41586-025-00142-y">More than 40% of postdocs leave academia, study reveals</a></li>
                     <li>The Scientist: <a href="https://www.the-scientist.com/postdocs-who-publish-hit-papers-are-more-likely-to-stay-and-succeed-in-academia-72475">Postdocs Who Publish Hit Papers Are More Likely to Stay and Succeed in Academia</a></li>
                     <li>American Institute of Physics: <a href="https://phys.org/news/2025-01-publishing-postdoc-years-academic-career.html">Publishing during postdoc years tied to later academic career success</a></li>
@@ -1206,27 +768,15 @@
 					<li>The National: <a href="https://www.pressreader.com/uae/the-national-news/20170422/281616715250455">Hackathon stars awarded for work on social good</a></li>
 					<li>CMUQ News: <a href="https://www.qatar.cmu.edu/news/education-conflict-zones/">Student app helps predict threats to education in conflict zones</a></li>
 					<li>Gulf Times: <a href="https://www.gulf-times.com/story/531744/CarnegieApps-Hackathon-Students-from-region-compete">CarnegieApps Hackathon: Students from region compete</a></li>
+                    <li>CBS News: <a href="https://www.cbsnews.com/pittsburgh/news/carnegie-mellon-university-coronavirus-voice-app">Coronavirus Detected By Voice? Carnegie Mellon Researchers Develop App To "Listen" For Signs Of COVID-19</a></li>
                 </ul>
-				<br/>
-                <div class="mt-3 tweets">
-                    <a class="twitter-timeline" width="100%" height="2400" href="https://twitter.com/shahanmemon">
-                        Tweets by shahanmemon
-                    </a>
-                    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-                </div>
-				
+
             </div>
             <!-- /right column -->
         </div>
 
     </div>
 
-    <footer>
-        <div class="container">
-            <small> &copy; 2025 All rights reserved. Shahan Ali Memon</a></small>
-        </div>
-            
-    </footer>
 
 </body>
 
@@ -1275,10 +825,6 @@
     // });
 	
 	// $('.research-projects').html(researchProjectsSorted);
-
-    document.querySelectorAll('.email-anchor').forEach(function(a) {
-        a.href = 'mailto:' + ['shahan', 'nyu.edu'].join('@');
-    });
 </script>
 
 <!-- Whole bio (intro + Past + Future + closing lines) is written in bio.md and
@@ -1347,6 +893,220 @@
             document.getElementById('bio-intro-content').innerHTML =
                 '<p style="color:#a00;">Could not load bio.md (' + err.message + ').</p>';
         });
+</script>
+
+<!-- Keyword filter for the research-project entries: clicking a keyword shows
+     only entries carrying that topic in their data-topics attribute; "All"
+     (active by default) clears the filter. Called once the projects below
+     have finished rendering (initKeywordFilter), since it queries them. -->
+<script>
+function initKeywordFilter() {
+    var triggers = document.querySelectorAll('.kw');
+    var allProjects = document.querySelectorAll('.research-project');
+    triggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+            e.preventDefault();
+            var topic = trigger.getAttribute('data-topic');
+
+            triggers.forEach(function (t) { t.classList.remove('active'); });
+            trigger.classList.add('active');
+
+            if (topic === 'all') {
+                allProjects.forEach(function (p) { p.classList.remove('rp-hidden'); });
+                return;
+            }
+
+            allProjects.forEach(function (p) {
+                var topics = p.getAttribute('data-topics') || '';
+                if ((' ' + topics + ' ').indexOf(' ' + topic + ' ') === -1) {
+                    p.classList.add('rp-hidden');
+                } else {
+                    p.classList.remove('rp-hidden');
+                }
+            });
+        });
+    });
+}
+</script>
+
+<!-- Section tabs: clicking one shows only that .project-section (Ongoing
+     Research / Publications / Unpublished) and hides the other two; "All"
+     (active by default) shows all three. Independent of the keyword filter
+     above, which still filters within whichever sections are visible. -->
+<script>
+function initSectionTabs() {
+    var tabs = document.querySelectorAll('.sec-tab');
+    var sections = document.querySelectorAll('.project-section');
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function (e) {
+            e.preventDefault();
+            var section = tab.getAttribute('data-section');
+
+            tabs.forEach(function (t) { t.classList.remove('active'); });
+            tab.classList.add('active');
+
+            sections.forEach(function (s) {
+                if (section === 'all' || s.getAttribute('data-section') === section) {
+                    s.classList.remove('sec-hidden');
+                } else {
+                    s.classList.add('sec-hidden');
+                }
+            });
+        });
+    });
+}
+</script>
+
+<!-- Each research project (ongoing or published) lives in its own plain-text
+     file under /projects/, so adding or editing one never requires touching
+     this HTML. Format of a /projects/<slug>.md file:
+
+        Title: <paper title>
+        Status: published | in-prep | under-review | revise-resubmit | working-paper | unpublished
+        Date: YYYY-MM-DD   (drives sort order; use the most relevant date — e.g. publication date if published, else submission/last-update date)
+        Venue: <free text, markdown links allowed, e.g. [Nature Human Behaviour](https://...)>
+        Authors: <free text, markdown links allowed; wrap your own name in ** ** to bold it>
+        Topics: comma, separated, topic-slugs   (must match the data-topic values in the Keywords filter bar: science-of-science, ai-governance, science-of-machine-science, machine-learning, information-integrity)
+        Poster: /research/Folder/file.png   (optional — omit this line entirely if there's no image/video yet)
+        Award: <text, repeatable — one line per award/honor, markdown allowed>
+        Link: <Label> | <URL> | <font-awesome icon class>   (repeatable — add as many as you like, in any order, e.g. "Link: Blog | https://example.com/post | fa-solid fa-blog" to add a new blog link)
+        Draft: yes   (optional — add this line to hide the project from the site entirely, without deleting the file or removing it from manifest.txt; remove the line, or set it to "no", to show it again)
+        ---
+        <description, in Markdown, can span multiple paragraphs>
+
+     Status "published" sorts the project into the Publications list below;
+     Status "unpublished" (e.g. a preprint or commentary that never went
+     through peer review and isn't being actively worked toward one) sorts
+     it into the Unpublished list; every other status (in-prep, under-review,
+     revise-resubmit, working-paper) sorts it into Ongoing Research — so
+     moving a project between sections is just editing its Status line.
+     /projects/manifest.txt lists one filename (without .md) per line; add a
+     line there when you add a new project file. /projects/TEMPLATE.md is a
+     blank copy to start a new entry from. -->
+<script>
+(function () {
+    function parseProject(raw, slug) {
+        var sepIndex = raw.indexOf('\n---');
+        var frontmatter = sepIndex === -1 ? raw : raw.slice(0, sepIndex);
+        var body = sepIndex === -1 ? '' : raw.slice(sepIndex + 4).replace(/^\s*\n/, '');
+
+        var data = { awards: [], links: [], slug: slug };
+        frontmatter.split('\n').forEach(function (line) {
+            var m = line.match(/^([A-Za-z]+):\s*(.*)$/);
+            if (!m) return;
+            var key = m[1].toLowerCase();
+            var value = m[2].trim();
+            if (key === 'award') {
+                data.awards.push(value);
+            } else if (key === 'link') {
+                var parts = value.split('|').map(function (s) { return s.trim(); });
+                data.links.push({ label: parts[0], url: parts[1], icon: parts[2] || 'fas fa-link' });
+            } else {
+                data[key] = value;
+            }
+        });
+        data.description = body.trim();
+        return data;
+    }
+
+    function renderProject(p) {
+        var row = document.createElement('div');
+        row.className = 'row research-project';
+        row.setAttribute('data-sort', p.date || '');
+        row.setAttribute('data-topics', (p.topics || '').split(',').map(function (t) { return t.trim(); }).join(' '));
+
+        var mediaHtml = '';
+        if (p.poster) {
+            mediaHtml = '<div class="col-md-4"><video loop muted playsinline poster="' + p.poster + '"></video></div>';
+        }
+
+        var awardsHtml = p.awards.map(function (a) {
+            return '<p class="pub-award"><i class="fas fa-medal"></i> ' + marked.parseInline(a) + '</p>';
+        }).join('');
+
+        var linksHtml = p.links.length
+            ? '<p class="pub-links">' + p.links.map(function (l) {
+                return '<a class="info" href="' + l.url + '"><i class="' + l.icon + '" aria-hidden="true"></i> ' + l.label + '</a>';
+            }).join(' ') + '</p>'
+            : '';
+
+        row.innerHTML =
+            mediaHtml +
+            '<div class="' + (p.poster ? 'col-md-8' : 'col-md-12') + '">' +
+                '<h6>' + marked.parseInline(p.title || '') + '</h6>' +
+                '<p class="text-muted">' + marked.parseInline(p.authors || '') + '<br/>' +
+                '<span style="font-style:italic;">' + marked.parseInline(p.venue || '') + '</span></p>' +
+                awardsHtml +
+                '<div class="pub-desc">' + marked.parse(p.description || '') + '</div>' +
+                linksHtml +
+            '</div>' +
+            '<div class="col-md-12"><hr class="dash"></div>';
+
+        return row;
+    }
+
+    fetch('/projects/manifest.txt')
+        .then(function (r) {
+            if (!r.ok) throw new Error('manifest.txt not found (' + r.status + ')');
+            return r.text();
+        })
+        .then(function (manifestText) {
+            var slugs = manifestText.split('\n')
+                .map(function (s) { return s.trim(); })
+                .filter(function (s) { return s && s.indexOf('#') !== 0; });
+
+            function fetchProject(slug, retriesLeft) {
+                return fetch('/projects/' + slug + '.md')
+                    .then(function (r) {
+                        if (!r.ok) throw new Error(slug + '.md not found (' + r.status + ')');
+                        return r.text();
+                    })
+                    .then(function (raw) { return parseProject(raw, slug); })
+                    .catch(function (err) {
+                        if (retriesLeft > 0) return fetchProject(slug, retriesLeft - 1);
+                        throw err;
+                    });
+            }
+
+            // Settle each project fetch independently: one flaky/missing file
+            // shouldn't blank out every other project on the page.
+            return Promise.allSettled(slugs.map(function (slug) {
+                return fetchProject(slug, 1);
+            }));
+        })
+        .then(function (results) {
+            var projects = [];
+            results.forEach(function (r) {
+                if (r.status === 'fulfilled') {
+                    projects.push(r.value);
+                } else {
+                    console.warn('Skipping a project — failed to load:', r.reason);
+                }
+            });
+            projects.sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+            var ongoingEl = document.getElementById('ongoing-projects');
+            var pubEl = document.getElementById('publications-projects');
+            var unpubEl = document.getElementById('unpublished-projects');
+            ongoingEl.innerHTML = '';
+            pubEl.innerHTML = '';
+            unpubEl.innerHTML = '';
+
+            projects.forEach(function (p) {
+                if (/^(true|yes|1)$/i.test(p.draft || '')) return;
+                var status = (p.status || '').toLowerCase();
+                var target = status === 'published' ? pubEl : status === 'unpublished' ? unpubEl : ongoingEl;
+                target.appendChild(renderProject(p));
+            });
+
+            initKeywordFilter();
+            initSectionTabs();
+        })
+        .catch(function (err) {
+            document.getElementById('ongoing-projects').innerHTML =
+                '<p style="color:#a00;">Could not load projects (' + err.message + ').</p>';
+        });
+})();
 </script>
 
 </html>
