@@ -1,7 +1,7 @@
 Title: Easy Reading Is Not Deep Reading: A Classroom Study of AI-Assisted Elaborative Interrogation on Reader Comprehension
-Status: revise-resubmit
-Date: 2026-06-01
-Venue: Revise and Resubmit
+Status: published
+Date: 2026-12-18
+Venue: Accepted to CHI 2027
 Authors: [Anukriti Kumar](https://anukriti12.github.io/), **Shahan Ali Memon**, [Yueran Sun](https://sun770311.github.io/), [Lucy Lu Wang](https://llwang.net/)
 Topics: science-of-machine-science
 Poster: /research/easy-reading-ai-elaborative/deepreading.jpeg
