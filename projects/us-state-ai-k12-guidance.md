@@ -1,7 +1,7 @@
 Title: U.S. State Guidance on AI in K-12 Education: A Comparative Content and Citation Analysis
-Status: under-review
+Status: revise-resubmit
 Date: 2026-10-01
-Venue: Under Review
+Venue: Revise and Resubmit at FAccT 2027
 Authors: **Shahan Ali Memon**\*, [Anna-Maria Gueorguieva*](https://agueorguieva.github.io/), [Anukriti Kumar](https://anukriti12.github.io/), [Lucy Lu Wang](https://llwang.net/), [Jevin D. West](https://jevinwest.org/), [Nic Weber](https://www.nicweber.info/)
 Topics: ai-governance
 Poster: /research/us-state-ai-k12-guidance/policy_diffusion.png
