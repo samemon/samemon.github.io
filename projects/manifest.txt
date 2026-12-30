@@ -30,7 +30,7 @@ easy-reading-ai-elaborative
 # ai-production-certification-gap
 # ai-usage-predatory-publishing
 fiction-science-of-science
-ai-epistemic-diversity
+# ai-epistemic-diversity
 retractions-easier-philsci
 ai-welfare-bullshit
 # qatar-twitter-qfarc

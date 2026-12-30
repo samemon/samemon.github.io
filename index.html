@@ -112,7 +112,6 @@
         .taxonomy img {
             max-width: 100%;
             border:1px solid gray;
-            cursor: zoom-in;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             transform-origin: top left;
             position: relative;
@@ -123,13 +122,46 @@
             position: relative;
         }
 
-        .taxonomy a:hover {
+        .taxonomy .zoom-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .taxonomy .zoom-wrap.zoomed {
             z-index: 50;
         }
 
-        .taxonomy a:hover img {
+        .taxonomy .zoom-wrap.zoomed img {
             transform: scale(2);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .zoom-btn {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            z-index: 60;
+            width: 26px;
+            height: 26px;
+            border: none;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.2s ease, background 0.2s ease;
+        }
+
+        .zoom-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .taxonomy .zoom-wrap:hover .zoom-btn {
+            opacity: 1;
         }
 
         div.research-project {
@@ -158,7 +190,6 @@
         div.research-project video {
             max-width: 100%;
             margin-bottom: 0.5rem;
-            cursor: zoom-in;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             transform-origin: top left;
             position: relative;
@@ -168,11 +199,15 @@
             position: relative;
         }
 
-        div.research-project .col-md-4:hover {
+        div.research-project .col-md-4:hover .zoom-btn {
+            opacity: 1;
+        }
+
+        div.research-project .col-md-4.zoomed {
             z-index: 50;
         }
 
-        div.research-project .col-md-4:hover video {
+        div.research-project .col-md-4.zoomed video {
             transform: scale(2.6);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
@@ -526,9 +561,12 @@
                 <li class="list-inline-item"><a href="https://academictree.org/education/tree.php?pid=894838"><i class="bi-tree"></i> my academic mentorship tree</a></li>
             </div>
             <div class="col-lg-8 mb-3">
-                <a href="https://academictree.org/education/tree.php?pid=894838">
-                    <img src="/image/mytreewhite.png" alt="a tree diagram showing my academic advisors, their advisors, and so on">
-                </a>
+                <div class="zoom-wrap">
+                    <a href="https://academictree.org/education/tree.php?pid=894838">
+                        <img src="/image/mytreewhite.png" alt="a tree diagram showing my academic advisors, their advisors, and so on">
+                    </a>
+                    <button type="button" class="zoom-btn" aria-label="Zoom image"><i class="fas fa-search-plus"></i></button>
+                </div>
             </div>
         </div>
 
@@ -740,10 +778,10 @@
                 <h2>Service</h2>
 				
                 <p style="font-size: 13px">
-                    <b>Reviewer:</b> Nature<br />
-                    <b>Reviewer:</b> Science Advances<br />
+                    <b>Reviewer:</b> Nature (x2)<br />
+                    <b>Reviewer:</b> Science Advances (x2)<br />
                     <b>Reviewer:</b> PNAS Nexus<br />
-                    <b>Invited Handling Editor:</b> PNAS Nexus — declined due to non-matching editorial expertise<br />
+                    <span style="color: #999;"><b>Invited Handling Editor:</b> PNAS Nexus — declined due to non-matching editorial expertise</span><br />
                     <b>Reviewer:</b> ACM Conference on Fairness, Accountability, and Transparency (FAccT), 2027<br />
                     <b>Program Committee Member:</b> AAAI/ACM Conference on AI, Ethics, and Society (AIES), 2026<br />
                     <b>Reviewer:</b> Conference on Computer-Supported Cooperative Work & Social Computing (CSCW), 2026<br />
@@ -980,6 +1018,27 @@ function initSectionTabs() {
 }
 </script>
 
+<!-- Small zoom buttons on project thumbnails and the mentorship tree image:
+     clicking one toggles a "zoomed" class on its wrapping container (rather
+     than zooming automatically on hover), so the enlarged image doesn't pop
+     up just from mousing over it. One delegated listener handles all of
+     them, including thumbnails rendered later by renderProject(). -->
+<script>
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.zoom-btn');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var wrap = btn.parentElement;
+    wrap.classList.toggle('zoomed');
+    var icon = btn.querySelector('i');
+    if (icon) {
+        icon.classList.toggle('fa-search-plus');
+        icon.classList.toggle('fa-search-minus');
+    }
+});
+</script>
+
 <!-- Each research project (ongoing or published) lives in its own plain-text
      file under /projects/, so adding or editing one never requires touching
      this HTML. Format of a /projects/<slug>.md file:
@@ -1040,7 +1099,8 @@ function initSectionTabs() {
 
         var mediaHtml = '';
         if (p.poster) {
-            mediaHtml = '<div class="col-md-4"><video loop muted playsinline poster="' + p.poster + '"></video></div>';
+            mediaHtml = '<div class="col-md-4"><video loop muted playsinline poster="' + p.poster + '"></video>' +
+                '<button type="button" class="zoom-btn" aria-label="Zoom image"><i class="fas fa-search-plus"></i></button></div>';
         }
 
         var awardsHtml = p.awards.map(function (a) {
